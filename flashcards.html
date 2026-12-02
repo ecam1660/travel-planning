@@ -124,6 +124,7 @@ body {
   position: relative;
 }
 .chip:hover { box-shadow: var(--shadow); }
+.chip-missed { grid-column: 1 / -1; }
 .chip-name { font-size: 13px; font-weight: 600; color: var(--ink); padding-right: 18px; }
 .chip-count { font-size: 11px; color: var(--ink-light); }
 .chip.selected { border-color: var(--ochre-dk); background: var(--ochre-lt); }
@@ -188,7 +189,7 @@ body {
 
 /* Photo frame */
 .photo-frame {
-  width: min(var(--card-w), 32vh); height: min(var(--card-w), 32vh); border-radius: 12px;
+  width: var(--card-w); height: var(--card-w); border-radius: 12px;
   border: .5px solid var(--border-s); overflow: hidden;
   background: var(--tan-lt); flex-shrink: 0;
   box-shadow: var(--shadow-h); position: relative;
@@ -306,30 +307,16 @@ body {
 .done-btn.secondary { border: 1px solid var(--border-s); background: transparent; color: var(--ink-mid); }
 .done-btn.secondary:hover { background: var(--tan-lt); }
 
-/* Star button */
-.star-btn {
-  position: absolute; top: 10px; right: 10px;
-  width: 34px; height: 34px; border-radius: 50%;
-  border: none; background: rgba(255,255,255,0.82);
-  font-size: 18px; line-height: 1; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  color: transparent; text-shadow: 0 0 0 rgba(180,170,160,0.7);
-  transition: color .15s, background .15s, text-shadow .15s;
-  box-shadow: 0 1px 4px rgba(46,34,24,0.18);
-  backdrop-filter: blur(2px);
-  -webkit-text-stroke: 1.5px rgba(160,150,140,0.7);
-}
-.star-btn:hover { background: rgba(255,255,255,0.96); -webkit-text-stroke: 1.5px rgba(120,110,100,0.9); }
-.star-btn.starred { color: var(--ochre-dk); -webkit-text-stroke: 0; }
-.star-mode-pill.active { background: rgba(255,255,255,.18); border-color: var(--ochre-lt); color: var(--ochre-lt); }
-
 /* Fade transitions */
 .fade-in { animation: fadeIn .3s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ── SHORT VIEWPORTS (laptops w/ limited window height, e.g. MacBook w/ bookmarks bar) ── */
+@media (min-width: 481px) {
+  /* Photo + answer column scale with window height: as big as fits (max 360px), so Easy mode's 5 options never clip */
+  :root { --card-w: clamp(240px, calc(100vh - 310px), 360px); }
+}
 @media (max-height: 860px) and (min-width: 481px) {
-  :root { --card-w: 280px; }
   .header { padding: 8px 24px; }
   .main { padding: 12px 20px 20px; }
   .progress-bar-wrap { margin-bottom: 8px; }
@@ -337,9 +324,6 @@ body {
   .mc-option { padding: 7px 16px; font-size: 13px; }
   .mc-wrap { gap: 5px; }
   .info-row, .info-icon-row { padding-top: 6px; padding-bottom: 6px; }
-}
-@media (max-height: 680px) and (min-width: 481px) {
-  :root { --card-w: 230px; }
 }
 
 /* ── MOBILE (iPhone-width screens) ─────────────────────────────────── */
@@ -351,7 +335,6 @@ body {
   .nav-btn { font-size: 11px; padding: 4px 8px; }
   .mode-label { display: none; }
   .mode-pill { font-size: 10px; padding: 3px 8px; }
-  .star-mode-pill { padding: 3px 9px; }
 
   .main { padding: 10px 10px 16px; }
   .progress-bar-wrap { margin-bottom: 8px; }
@@ -384,7 +367,6 @@ body {
     <button class="mode-pill" id="mode-easy" onclick="setMode('easy')">Easy</button>
     <button class="mode-pill active" id="mode-medium" onclick="setMode('medium')"><span class="mobile-hide">Medium</span><span class="mobile-only">Med</span></button>
     <button class="mode-pill" id="mode-hard" onclick="setMode('hard')">Hard</button>
-    <button class="mode-pill star-mode-pill" id="mode-starred" onclick="toggleStarredMode()" title="Only shuffle starred species">★<span class="mobile-hide"> Starred</span></button>
   </div>
   <button class="nav-btn" onclick="resetGame()" title="Reset">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
@@ -437,7 +419,6 @@ body {
         <div class="photo-frame" id="photo-frame">
           <img id="card-photo" src="" alt="Species to identify" style="display:none">
           <div class="photo-initials" id="card-initials"></div>
-          <button class="star-btn" id="star-btn" onclick="toggleStar()" style="display:none" aria-label="Star this species">★</button>
         </div>
 
         <div class="input-wrap" id="input-wrap">
@@ -503,8 +484,6 @@ var mode = 'medium';   /* 'easy' (multiple choice) | 'medium' (type + autocomple
 var acHighlight = -1;
 var TITLE = '';
 var submitted = false;
-var starredOnly = false;
-var STAR_KEY = 'fc_starred_';
 
 /* ── Sub-stack (SGroup) selection ── */
 var GROUP_ORDER = [
@@ -512,39 +491,52 @@ var GROUP_ORDER = [
   'Woodpeckers', 'Parrots', 'Broadbills & Pittas', 'Reed & Leaf',
   'Stately Perchers', 'Bulbul & Star', 'Babblers', 'Flower & Spider', 'Others'
 ];
+var UNGROUPED = 'Ungrouped';   /* species with no SGroup yet land here, so they're always dealt */
+function groupOf(sp) { return sp.sgroup || UNGROUPED; }
 var selectedGroups = null; /* Set of group names currently selected; null until initialized */
 
 /* ── Answer-panel icons (magnifying glass = Features, pin = Likely location) ── */
 var ICON_MAGNIFIER = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 var ICON_PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.58 7-12a7 7 0 1 0-14 0c0 4.42 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 
-/* ── Star helpers ── */
-function starKey() { return STAR_KEY + TITLE.replace(/\s/g,'_'); }
-function getStarred() {
-  try { return JSON.parse(localStorage.getItem(starKey()) || '[]'); } catch(e){ return []; }
+/* ── Guess record (per species, all modes combined) ── */
+var STATS_KEY = 'fc_stats_';
+function statsKey() { return STATS_KEY + TITLE.replace(/\s/g,'_'); }
+function getStats() {
+  try {
+    var o = JSON.parse(localStorage.getItem(statsKey()) || '{}');
+    return (o && typeof o === 'object') ? o : {};
+  } catch(e){ return {}; }
 }
-function saveStarred(arr) {
-  try { localStorage.setItem(starKey(), JSON.stringify(arr)); } catch(e){}
+function saveStats(o) {
+  try { localStorage.setItem(statsKey(), JSON.stringify(o)); } catch(e){}
 }
-function isStarred(name) { return getStarred().indexOf(name) >= 0; }
-function toggleStar() {
-  if (!currentCard) return;
-  var starred = getStarred();
-  var idx = starred.indexOf(currentCard.name);
-  if (idx >= 0) { starred.splice(idx, 1); } else { starred.push(currentCard.name); }
-  saveStarred(starred);
-  updateStarBtn();
+function recordGuess(name, correct) {
+  var all = getStats();
+  var r = all[name] || { c: 0, w: 0 };
+  if (correct) { r.c++; } else { r.w++; }
+  all[name] = r;
+  saveStats(all);
+  return r;
 }
-function updateStarBtn() {
-  var btn = document.getElementById('star-btn');
-  if (!btn || !currentCard) return;
-  var on = isStarred(currentCard.name);
-  btn.classList.toggle('starred', on);
-  btn.title = on ? 'Unstar this species' : 'Star this species';
-}
-function toggleStarredMode() {
-  starredOnly = !starredOnly;
-  document.getElementById('mode-starred').classList.toggle('active', starredOnly);
+
+/* ── Most Missed stack: the 1/5 of the deck with the highest miss rate ──
+   Ranked by misses / attempts (species never guessed count as 0%). Ties are broken randomly.
+   Recomputed each time the pre-game screen is shown, so cards enter/leave as the record changes. */
+var mmSet = {};          /* species name -> true for members of the current Most Missed stack */
+var mmSelected = false;
+function mostMissedSize() { return Math.max(1, Math.round(ALL.length / 5)); }
+function computeMostMissed() {
+  var stats = getStats();
+  var ranked = ALL.map(function(sp) {
+    var r = stats[sp.name] || { c: 0, w: 0 };
+    var n = r.c + r.w;
+    return { name: sp.name, rate: n ? r.w / n : 0, tie: Math.random() };
+  });
+  ranked.sort(function(a, b){ return (b.rate - a.rate) || (a.tie - b.tie); });
+  var set = {};
+  ranked.slice(0, mostMissedSize()).forEach(function(x){ set[x.name] = true; });
+  mmSet = set;
 }
 
 /* ── Mode ── */
@@ -564,6 +556,7 @@ var CAT_PALETTE = ['#E6C47A','#C9A26D','#A8B89A','#7FA699','#B7C26B','#7CA6C9','
 var CAT_MAP = {};
 function getCatColor(cat) {
   if (cat === 'Widespread') return '#D9C3A6';
+  if (cat === 'Sing only')  return '#D98F77';
   if (!CAT_MAP[cat]) { CAT_MAP[cat] = CAT_PALETTE[Object.keys(CAT_MAP).length % CAT_PALETTE.length]; }
   return CAT_MAP[cat];
 }
@@ -734,9 +727,6 @@ function showCard(sp) {
 
   renderAnswerInput(sp);
 
-  /* hide star until answered */
-  document.getElementById('star-btn').style.display = 'none';
-
   /* hide result */
   document.getElementById('result-panel').style.display = 'none';
 
@@ -765,17 +755,29 @@ function renderAnswerInput(sp) {
   }
 }
 
-/* ── Multiple choice option builder (Easy mode) ── */
+/* ── Multiple choice option builder (Easy mode) ──
+   Wrong answers (4):
+   1. Genus count >= 5 AND at least 4 other species of that genus are in the deck (have photos)
+      → 4 random other species from the same genus (never a partial genus + random mix)
+   2. otherwise → random other species from the same SGroup
+   3. anything still missing → random species from the full list */
 function buildMCOptions(sp) {
-  var sameGroup = ALL.filter(function(o){ return o.sgroup === sp.sgroup && o.name !== sp.name; });
-  var wrong = shuffle(sameGroup).slice(0, 4);
+  var wrong = [];
+  var used = {};
+  used[sp.name] = true;
+  function take(pool) {
+    shuffle(pool.filter(function(o){ return !used[o.name]; })).slice(0, 4 - wrong.length)
+      .forEach(function(o){ used[o.name] = true; wrong.push(o); });
+  }
+  if (sp.genus && sp.genusCount >= 5) {
+    var mates = ALL.filter(function(o){ return o.genus === sp.genus && o.name !== sp.name; });
+    if (mates.length >= 4) take(mates);
+  }
+  if (wrong.length < 4 && sp.sgroup) {
+    take(ALL.filter(function(o){ return o.sgroup === sp.sgroup; }));
+  }
   if (wrong.length < 4) {
-    /* fallback: not enough species in this SGroup — top up from the full list */
-    var used = { };
-    used[sp.name] = true;
-    wrong.forEach(function(o){ used[o.name] = true; });
-    var others = ALL.filter(function(o){ return !used[o.name]; });
-    wrong = wrong.concat(shuffle(others).slice(0, 4 - wrong.length));
+    take(ALL);
   }
   return shuffle([sp].concat(wrong));
 }
@@ -889,6 +891,7 @@ function submitGuess(mcGuess) {
   }
 
   var correct = normalize(guess) === normalize(currentCard.name);
+  var record = recordGuess(currentCard.name, correct);
 
   if (correct) {
     correctCards.push(currentCard);
@@ -915,6 +918,8 @@ function submitGuess(mcGuess) {
   var html = '';
   // Family row (plain text, same treatment as Features/Where)
   html += '<div class="info-icon-row"><span class="info-icon-text">Family: ' + abbrevFamily(sp.family) + '</span></div>';
+  // Your record for this species (all modes combined)
+  html += '<div class="info-icon-row"><span class="info-icon-text">Your record: ' + record.c + ' correct · ' + record.w + ' missed</span></div>';
   // Category row (pills)
   if (sp.cats && sp.cats.length) {
     html += '<div class="info-row"><span class="info-label">Category</span>'
@@ -941,11 +946,6 @@ function submitGuess(mcGuess) {
   rp.classList.remove('fade-in');
   void rp.offsetWidth;
   rp.classList.add('fade-in');
-
-  /* show star button */
-  var starBtn = document.getElementById('star-btn');
-  starBtn.style.display = 'flex';
-  updateStarBtn();
 
   updateProgress();
 }
@@ -1000,17 +1000,9 @@ function beginGame() {
   if (!ALL.length) return;
   var pool = ALL;
   if (selectedGroups) {
-    pool = pool.filter(function(sp){ return selectedGroups[sp.sgroup]; });
+    pool = pool.filter(inSelection);
     if (!pool.length) {
       alert('Select at least one sub-stack (or click All) before starting.');
-      return;
-    }
-  }
-  if (starredOnly) {
-    var starred = getStarred();
-    pool = pool.filter(function(sp){ return starred.indexOf(sp.name) >= 0; });
-    if (!pool.length) {
-      alert('No starred species yet in this sub-stack selection. Star some species during a round first, then use Starred mode.');
       return;
     }
   }
@@ -1036,17 +1028,15 @@ function resetGame() {
   wrongCards = [];
   currentCard = null;
   submitted = false;
+  computeMostMissed();
   updatePreCount();
+  renderGroupChips();
 }
 
 function updatePreCount() {
   var el = document.getElementById('pre-count');
   if (ALL.length) {
-    var starredCount = getStarred().filter(function(n){
-      return ALL.some(function(sp){ return sp.name === n; });
-    }).length;
-    var base = ALL.length + ' species with photos ready';
-    el.textContent = starredCount > 0 ? base + ' · ' + starredCount + ' starred' : base;
+    el.textContent = ALL.length + ' species with photos ready';
   } else {
     el.textContent = 'No photos found yet';
   }
@@ -1055,15 +1045,16 @@ function updatePreCount() {
 /* ── Sub-stack group chips ── */
 function groupsPresent() {
   var present = {};
-  ALL.forEach(function(sp){ if (sp.sgroup) present[sp.sgroup] = true; });
+  ALL.forEach(function(sp){ present[groupOf(sp)] = true; });
   var ordered = GROUP_ORDER.filter(function(g){ return present[g]; });
-  /* append any groups not in the known order, just in case */
-  Object.keys(present).forEach(function(g){ if (ordered.indexOf(g) < 0) ordered.push(g); });
+  /* append any groups not in the known order (new destinations), with Ungrouped always last */
+  Object.keys(present).forEach(function(g){ if (ordered.indexOf(g) < 0 && g !== UNGROUPED) ordered.push(g); });
+  if (present[UNGROUPED]) ordered.push(UNGROUPED);
   return ordered;
 }
 
 function groupCount(name) {
-  return ALL.filter(function(sp){ return sp.sgroup === name; }).length;
+  return ALL.filter(function(sp){ return groupOf(sp) === name; }).length;
 }
 
 function renderGroupChips() {
@@ -1081,6 +1072,15 @@ function renderGroupChips() {
   }
 
   grid.innerHTML = '';
+  var check = '<div class="chip-check"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>';
+  var mm = document.createElement('div');
+  mm.className = 'chip chip-missed' + (mmSelected ? ' selected' : '');
+  mm.onclick = toggleMostMissed;
+  mm.innerHTML = check +
+    '<div class="chip-name">Most Missed</div>' +
+    '<div class="chip-count">' + mostMissedSize() + ' cards · your highest miss rates</div>';
+  grid.appendChild(mm);
+
   groups.forEach(function(g) {
     var count = groupCount(g);
     var on = !!selectedGroups[g];
@@ -1108,17 +1108,32 @@ function toggleAllGroups() {
   var allOn = groups.every(function(g){ return selectedGroups && selectedGroups[g]; });
   selectedGroups = {};
   groups.forEach(function(g){ selectedGroups[g] = !allOn; });
+  mmSelected = false;
   renderGroupChips();
 }
 
 function clearAllGroups() {
   selectedGroups = {};
+  mmSelected = false;
   renderGroupChips();
+}
+
+function toggleMostMissed() {
+  var groups = groupsPresent();
+  var allOn = groups.every(function(g){ return selectedGroups && selectedGroups[g]; });
+  /* With every group on, adding Most Missed changes nothing, so start from just that stack */
+  if (!mmSelected && allOn) selectedGroups = {};
+  mmSelected = !mmSelected;
+  renderGroupChips();
+}
+
+function inSelection(sp) {
+  return !!selectedGroups[groupOf(sp)] || (mmSelected && !!mmSet[sp.name]);
 }
 
 function selectedSpeciesCount() {
   if (!selectedGroups) return ALL.length;
-  return ALL.filter(function(sp){ return selectedGroups[sp.sgroup]; }).length;
+  return ALL.filter(inSelection).length;
 }
 
 function updateSelectionSummary() {
@@ -1162,7 +1177,8 @@ function parseCSV(txt) {
   }
   var iName = 0, iFamily = col('family'),
       iID = col('id'), iFeat = col('features'), iSpots = col('spots'), iLook = col('lookalikes'), iCat = col('categories'),
-      iSGroup = col('sgroup'), iWhere = col('where');
+      iSGroup = col('sgroup'), iWhere = col('where'),
+      iGenus = col('genus'), iGenusCount = col('genus count');
 
   var map = {};
   for (var i = 1; i < lines.length; i++) {
@@ -1179,6 +1195,8 @@ function parseCSV(txt) {
         lookalikes: (c[iLook] || '').trim(),
         sgroup: (iSGroup >= 0 ? (c[iSGroup] || '').trim() : ''),
         where: (iWhere >= 0 ? (c[iWhere] || '').trim() : ''),
+        genus: (iGenus >= 0 ? (c[iGenus] || '').trim() : ''),
+        genusCount: (iGenusCount >= 0 ? (parseInt((c[iGenusCount] || '').trim()) || 0) : 0),
         cats: []
       };
     }
@@ -1236,6 +1254,7 @@ function checkPhotos(species, callback) {
       document.getElementById('pre-count').textContent = 'Checking photos…';
       checkPhotos(parsed, function(withPhotos) {
         ALL = withPhotos;
+        computeMostMissed();
         updatePreCount();
         renderGroupChips();
       });
