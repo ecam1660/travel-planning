@@ -55,8 +55,11 @@ body {
   font-size: 18px; font-weight: 400; letter-spacing: .01em;
   color: var(--header-text); flex: 1;
 }
-.header h1 span { color: var(--header-text-strong); font-weight: 600; }
+.header h1 span { color: var(--header-text-strong); font-weight: 400; }
 .mobile-only { display: none; }
+.exit-stack { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 99px; cursor: pointer;
+  background: transparent; color: var(--ink-light); border: 1px solid var(--ink-light); font-family: inherit; }
+.exit-stack:hover { color: var(--ink); border-color: var(--ink); }
 .nav-btn {
   font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 99px;
   border: 1px solid rgba(234,215,170,.3); background: rgba(255,255,255,.08);
@@ -368,11 +371,10 @@ body {
     <button class="mode-pill active" id="mode-medium" onclick="setMode('medium')"><span class="mobile-hide">Medium</span><span class="mobile-only">Med</span></button>
     <button class="mode-pill" id="mode-hard" onclick="setMode('hard')">Hard</button>
   </div>
-  <button class="nav-btn" onclick="resetGame()" title="Reset">
+  <button class="nav-btn" onclick="resetStats()" title="Reset Most Missed record">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
     <span class="mobile-hide">Reset</span>
   </button>
-  <a class="nav-btn mobile-hide" href="map.html">Map</a>
 </div>
 
 <div class="main">
@@ -399,6 +401,7 @@ body {
     <div class="progress-bar-wrap">
       <div class="progress-top">
         <span class="progress-label" id="progress-label">Card 1 of 0</span>
+        <button class="exit-stack" onclick="exitStack()">← All stacks</button>
         <span class="progress-label" id="progress-pct">0%</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
@@ -486,10 +489,11 @@ var TITLE = '';
 var submitted = false;
 
 /* ── Sub-stack (SGroup) selection ── */
-var GROUP_ORDER = [
-  'Groundbirds', 'Cuckoos', 'Swifts & Nightjars', 'Waterbirds', 'Raptors',
-  'Woodpeckers', 'Parrots', 'Broadbills & Pittas', 'Reed & Leaf',
-  'Stately Perchers', 'Bulbul & Star', 'Babblers', 'Flower & Spider', 'Others'
+var GROUP_ORDER = [   /* chip order for this destination (Peru) — update when the SGroup names change */
+  'Groundbirds', 'Waterbirds', 'Pigeons & Doves', 'Swifts & Swallows', 'Hummingbirds',
+  'Raptors', 'Woodpeckers', 'Other Piciformes', 'Parrots',
+  '"Ant" Birds', 'Woodcreepers', 'Flycatchers', 'Large Perchers', 'Little Singers',
+  'Scritchers', 'Tanagers & Allies', 'Odds & Ends'
 ];
 var UNGROUPED = 'Ungrouped';   /* species with no SGroup yet land here, so they're always dealt */
 function groupOf(sp) { return sp.sgroup || UNGROUPED; }
@@ -1019,6 +1023,16 @@ function beginGame() {
 }
 
 /* ── Reset ── */
+function exitStack() {
+  if (!confirm('Leave this stack and return to the stack list? Your correct/missed record is kept, but this run\'s order and progress will be lost.')) return;
+  resetGame();
+}
+function resetStats() {
+  if (!confirm('Reset your correct/missed record for every species? This clears the Most Missed stack.')) return;
+  try { localStorage.removeItem(statsKey()); } catch(e){}
+  mmSelected = false;
+  resetGame();
+}
 function resetGame() {
   document.getElementById('arena').style.display = 'none';
   document.getElementById('done-screen').style.display = 'none';
@@ -1156,7 +1170,10 @@ function splitRow(line) {
   var out = [], cur = '', inQ = false;
   for (var i = 0; i < line.length; i++) {
     var ch = line[i];
-    if (ch === '"') { inQ = !inQ; }
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') { cur += '"'; i++; }   /* "" inside quotes = literal quote */
+      else { inQ = !inQ; }
+    }
     else if (ch === ',' && !inQ) { out.push(cur); cur = ''; }
     else cur += ch;
   }
