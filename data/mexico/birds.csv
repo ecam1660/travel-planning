@@ -879,8 +879,8 @@ Common Raven,No,PASSERIFORMES,"Crows, Jays, and Magpies",SanSebastianOeste-044,2
 Common Raven,No,PASSERIFORMES,"Crows, Jays, and Magpies",LagunaTepeltitic-111,2027-01-30,7094,C-111,,5,LTepelt,,Foothills,,,,,,Yes,Loudmouths,,Corvus corax,Corvus,8
 Common Raven,No,PASSERIFORMES,"Crows, Jays, and Magpies",RanchoPrimavera-114,2027-01-30,7094,C-114,,5,RPrima,,Foothills,,,,,,Yes,Loudmouths,,Corvus corax,Corvus,8
 Common Raven,No,PASSERIFORMES,"Crows, Jays, and Magpies",TecuitataPueblo-215,2027-01-30,7094,I-215,,5,Tecuit,,Foothills,,,,,,Yes,Loudmouths,,Corvus corax,Corvus,8
-Bridled Titmouse,No,PASSERIFORMES,"Tits, Chickadees, and Titmice",SanSebastianOeste-082,2027-01-30,7219,C-082,,2,SSebO,,Highlands,,,,,,Yes,Scritchy Bitties,,Baeolophus wollweberi,Baeolophus,2
-Bridled Titmouse,No,PASSERIFORMES,"Tits, Chickadees, and Titmice",LagunaTepeltitic-194,2027-01-30,7219,I-194,,2,LTepelt,,Foothills,,,,,,Yes,Scritchy Bitties,,Baeolophus wollweberi,Baeolophus,2
+Bridled Titmouse,No,PASSERIFORMES,"Tits, Chickadees, and Titmice",SanSebastianOeste-082,2027-01-30,7219,C-082,,2,SSebO,,Highlands,,,,,,Yes,Scratchy Scritchy,,Baeolophus wollweberi,Baeolophus,2
+Bridled Titmouse,No,PASSERIFORMES,"Tits, Chickadees, and Titmice",LagunaTepeltitic-194,2027-01-30,7219,I-194,,2,LTepelt,,Foothills,,,,,,Yes,Scratchy Scritchy,,Baeolophus wollweberi,Baeolophus,2
 Bank Swallow,No,PASSERIFORMES,Swallows,PVBocaDeTomates-143,2027-01-30,7702,I-143,,2,PV,,Lowlands,,,,,Infreq,Yes,Swallows & Swifts,,Riparia riparia,Riparia,2
 Bank Swallow,No,PASSERIFORMES,Swallows,LagunaTepeltitic-205,2027-01-30,7702,I-205,,2,LTepelt,,Foothills,,,,,Infreq,Yes,Swallows & Swifts,,Riparia riparia,Riparia,2
 Tree Swallow,No,PASSERIFORMES,Swallows,LagunaTepeltitic-174,2027-01-30,7704,I-174,,2,LTepelt,,Foothills,,,,,Infreq,Yes,Swallows & Swifts,,Tachycineta bicolor,Tachycineta,8
@@ -1260,93 +1260,93 @@ Painted Whitestart,No,PASSERIFORMES,New World Warblers,LagunaTepeltitic-113,2027
 Painted Whitestart,No,PASSERIFORMES,New World Warblers,RanchoPrimavera-122,2027-01-30,10744,C-122,,4,RPrima,,Foothills,,,,,,Yes,Warblers,,Myioborus pictus,Myioborus,6
 Slate-throated Whitestart,No,PASSERIFORMES,New World Warblers,SanSebastianOeste-002,2027-01-30,10745,C-002,,2,SSebO,,Highlands,,,Highlands only,,,Yes,Warblers,,Myioborus miniatus,Myioborus,6
 Slate-throated Whitestart,No,PASSERIFORMES,New World Warblers,SierraDeSanJuan-042,2027-01-30,10745,C-042,,2,SSanJ,,Highlands,,,Highlands only,,,Yes,Warblers,,Myioborus miniatus,Myioborus,6
-Hepatic Tanager,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-009,2027-01-30,10761,C-009,,4,SSebO,,Highlands,,,,,,Yes,Cardinals & Tanagers,,Piranga flava,Piranga,23
-Hepatic Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-016,2027-01-30,10761,C-016,,4,SSanJ,,Highlands,,,,,,Yes,Cardinals & Tanagers,,Piranga flava,Piranga,23
-Hepatic Tanager,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-119,2027-01-30,10761,C-119,,4,LTepelt,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Piranga flava,Piranga,23
-Hepatic Tanager,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-165,2027-01-30,10761,I-165,,4,RPrima,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Piranga flava,Piranga,23
-Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-023,2027-01-30,10762,C-023,,7,RPrima,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga rubra,Piranga,23
-Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-061,2027-01-30,10762,C-061,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga rubra,Piranga,23
-Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-062,2027-01-30,10762,C-062,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga rubra,Piranga,23
-Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-078,2027-01-30,10762,C-078,,7,SSebO,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga rubra,Piranga,23
-Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-090,2027-01-30,10762,C-090,,7,CSing,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga rubra,Piranga,23
-Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-096,2027-01-30,10762,C-096,,7,PV,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga rubra,Piranga,23
-Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-103,2027-01-30,10762,C-103,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga rubra,Piranga,23
-Western Tanager,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-045,2027-01-30,10764,C-045,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga ludoviciana,Piranga,23
-Western Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-052,2027-01-30,10764,C-052,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga ludoviciana,Piranga,23
-Western Tanager,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-102,2027-01-30,10764,C-102,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga ludoviciana,Piranga,23
-Western Tanager,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-109,2027-01-30,10764,C-109,,7,RPrima,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga ludoviciana,Piranga,23
-Western Tanager,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-176,2027-01-30,10764,C-176,,7,CSing,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga ludoviciana,Piranga,23
-Western Tanager,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-120,2027-01-30,10764,I-120,,7,SSebO,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga ludoviciana,Piranga,23
-Western Tanager,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-129,2027-01-30,10764,I-129,,7,PV,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Piranga ludoviciana,Piranga,23
-Flame-colored Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-048,2027-01-30,10765,C-048,,3,SSanJ,,Highlands,,,,,,Yes,Cardinals & Tanagers,,Piranga bidentata,Piranga,23
-Flame-colored Tanager,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-049,2027-01-30,10765,C-049,,3,SSebO,,Highlands,,,,,,Yes,Cardinals & Tanagers,,Piranga bidentata,Piranga,23
-Flame-colored Tanager,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-214,2027-01-30,10765,I-214,,3,Tecuit,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Piranga bidentata,Piranga,23
-Red-headed Tanager,Yes,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-033,2027-01-30,10767,C-033,,2,SSanJ,,Highlands,,,Highlands only,,,,Cardinals & Tanagers,,Piranga erythrocephala,Piranga,23
-Red-headed Tanager,Yes,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-042,2027-01-30,10767,C-042,,2,SSebO,,Highlands,,,Highlands only,,,,Cardinals & Tanagers,,Piranga erythrocephala,Piranga,23
-Red-crowned Ant-Tanager,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-109,2027-01-30,10769,C-109,,2,Tecuit,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Habia rubica,Habia,2
-Red-crowned Ant-Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-151,2027-01-30,10769,I-151,,2,SSanJ,,Highlands,,,,,,Yes,Cardinals & Tanagers,,Habia rubica,Habia,2
-Yellow Grosbeak,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-019,2027-01-30,10785,C-019,,4,RPrima,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Pheucticus chrysopeplus,Pheucticus,13
-Yellow Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-106,2027-01-30,10785,C-106,,4,SSanJ,,Highlands,,,,,,Yes,Cardinals & Tanagers,,Pheucticus chrysopeplus,Pheucticus,13
-Yellow Grosbeak,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-123,2027-01-30,10785,C-123,,4,Tecuit,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Pheucticus chrysopeplus,Pheucticus,13
-Yellow Grosbeak,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-176,2027-01-30,10785,I-176,,4,LTepelt,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Pheucticus chrysopeplus,Pheucticus,13
-Rose-breasted Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-137,2027-01-30,10789,C-137,,3,SSanJ,,Highlands,,,,,,Yes,Cardinals & Tanagers,,Pheucticus ludovicianus,Pheucticus,13
-Rose-breasted Grosbeak,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-142,2027-01-30,10789,C-142,,3,Tecuit,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Pheucticus ludovicianus,Pheucticus,13
-Rose-breasted Grosbeak,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-198,2027-01-30,10789,I-198,,3,CSing,,Lowlands,,,,,,Yes,Cardinals & Tanagers,,Pheucticus ludovicianus,Pheucticus,13
-Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-025,2027-01-30,10790,C-025,,6,SSebO,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Pheucticus melanocephalus,Pheucticus,13
-Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-053,2027-01-30,10790,C-053,,6,LTepelt,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Pheucticus melanocephalus,Pheucticus,13
-Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-062,2027-01-30,10790,C-062,,6,SSanJ,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Pheucticus melanocephalus,Pheucticus,13
-Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-117,2027-01-30,10790,C-117,,6,RPrima,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Pheucticus melanocephalus,Pheucticus,13
-Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-140,2027-01-30,10790,C-140,,6,Tecuit,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Pheucticus melanocephalus,Pheucticus,13
-Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-168,2027-01-30,10790,C-168,,6,CSing,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Pheucticus melanocephalus,Pheucticus,13
-Red-breasted Chat,Yes,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-157,2027-01-30,10791,I-157,,2,RPrima,,Foothills,,,,,Infreq,,Cardinals & Tanagers,,Granatellus venustus,Granatellus,2
-Red-breasted Chat,Yes,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-199,2027-01-30,10791,I-199,,2,CSing,,Lowlands,,,,,Infreq,,Cardinals & Tanagers,,Granatellus venustus,Granatellus,2
-Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-100,2027-01-30,10803,C-100,,5,Tecuit,,Foothills,,,,,,,Cardinals & Tanagers,,Cyanocompsa parellina,Cyanocompsa,5
-Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-101,2027-01-30,10803,C-101,,5,RPrima,,Foothills,,,,,,,Cardinals & Tanagers,,Cyanocompsa parellina,Cyanocompsa,5
-Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-179,2027-01-30,10803,I-179,,5,SSanJ,,Highlands,,,,,,,Cardinals & Tanagers,,Cyanocompsa parellina,Cyanocompsa,5
-Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-197,2027-01-30,10803,I-197,,5,CSing,,Lowlands,,,,,,,Cardinals & Tanagers,,Cyanocompsa parellina,Cyanocompsa,5
-Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-203,2027-01-30,10803,I-203,,5,LTepelt,,Foothills,,,,,,,Cardinals & Tanagers,,Cyanocompsa parellina,Cyanocompsa,5
-Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-047,2027-01-30,10804,C-047,,7,PV,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina caerulea,Passerina,24
-Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-057,2027-01-30,10804,C-057,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina caerulea,Passerina,24
-Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-084,2027-01-30,10804,C-084,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina caerulea,Passerina,24
-Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-120,2027-01-30,10804,C-120,,7,RPrima,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina caerulea,Passerina,24
-Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-130,2027-01-30,10804,C-130,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina caerulea,Passerina,24
-Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-155,2027-01-30,10804,C-155,,7,CSing,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina caerulea,Passerina,24
-Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-130,2027-01-30,10804,I-130,,7,SSebO,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina caerulea,Passerina,24
-Lazuli Bunting,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-192,2027-01-30,10805,I-192,,1,LTepelt,,Foothills,,,,,Infreq,Yes,Cardinals & Tanagers,,Passerina amoena,Passerina,24
-Indigo Bunting,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-218,2027-01-30,10806,I-218,,2,LTepelt,,Foothills,,,,,Infreq,Yes,Cardinals & Tanagers,,Passerina cyanea,Passerina,24
-Indigo Bunting,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-230,2027-01-30,10806,I-230,,2,CSing,,Lowlands,,,,,Infreq,Yes,Cardinals & Tanagers,,Passerina cyanea,Passerina,24
-Orange-breasted Bunting,Yes,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-144,2027-01-30,10808,I-144,,1,RPrima,,Foothills,,,Foothills only,,Infreq,,Cardinals & Tanagers,,Passerina leclancherii,Passerina,24
-Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-049,2027-01-30,10809,C-049,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina versicolor,Passerina,24
-Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-051,2027-01-30,10809,C-051,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina versicolor,Passerina,24
-Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-074,2027-01-30,10809,C-074,,7,SSebO,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina versicolor,Passerina,24
-Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-078,2027-01-30,10809,C-078,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina versicolor,Passerina,24
-Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-092,2027-01-30,10809,C-092,,7,RPrima,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina versicolor,Passerina,24
-Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-145,2027-01-30,10809,C-145,,7,CSing,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina versicolor,Passerina,24
-Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-108,2027-01-30,10809,I-108,,7,PV,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina versicolor,Passerina,24
-Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-050,2027-01-30,10810,C-050,,6,PV,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina ciris,Passerina,24
-Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-053,2027-01-30,10810,C-053,,6,Tecuit,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina ciris,Passerina,24
-Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-081,2027-01-30,10810,C-081,,6,LTepelt,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina ciris,Passerina,24
-Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-096,2027-01-30,10810,C-096,,6,RPrima,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina ciris,Passerina,24
-Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-098,2027-01-30,10810,C-098,,6,CSing,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina ciris,Passerina,24
-Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-162,2027-01-30,10810,I-162,,6,SSanJ,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Passerina ciris,Passerina,24
-Dickcissel,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-196,2027-01-30,10811,I-196,,1,CSing,,Lowlands,,,,,Infreq,,Cardinals & Tanagers,,Spiza americana,Spiza,1
-Cinnamon-bellied Flowerpiercer,Yes,PASSERIFORMES,Tanagers and Allies,SanSebastianOeste-050,2027-01-30,11018,C-050,,1,SSebO,,Highlands,,,Highlands only,,,,Cardinals & Tanagers,,Diglossa baritula,Diglossa,1
-Blue-black Grassquit,No,PASSERIFORMES,Tanagers and Allies,TecuitataPueblo-104,2027-01-30,11098,C-104,,4,Tecuit,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Volatinia jacarina,Volatinia,4
-Blue-black Grassquit,No,PASSERIFORMES,Tanagers and Allies,CaminoSingayta-136,2027-01-30,11098,C-136,,4,CSing,,Lowlands,,,,,,Yes,Cardinals & Tanagers,,Volatinia jacarina,Volatinia,4
-Blue-black Grassquit,No,PASSERIFORMES,Tanagers and Allies,LagunaTepeltitic-157,2027-01-30,11098,C-157,,4,LTepelt,,Foothills,,,,,,Yes,Cardinals & Tanagers,,Volatinia jacarina,Volatinia,4
-Blue-black Grassquit,No,PASSERIFORMES,Tanagers and Allies,PVBocaDeTomates-115,2027-01-30,11098,I-115,,4,PV,,Lowlands,,,,,,Yes,Cardinals & Tanagers,,Volatinia jacarina,Volatinia,4
-Ruddy-breasted Seedeater,Yes,PASSERIFORMES,Tanagers and Allies,TecuitataPueblo-170,2027-01-30,11106,C-170,,1,Tecuit,,Foothills,,,Foothills only,,,,Cardinals & Tanagers,,Sporophila minuta,Sporophila,8
-Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,PVBocaDeTomates-029,2027-01-30,11127,C-029,,7,PV,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Sporophila torqueola,Sporophila,8
-Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,LagunaTepeltitic-065,2027-01-30,11127,C-065,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Sporophila torqueola,Sporophila,8
-Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,RanchoPrimavera-085,2027-01-30,11127,C-085,,7,RPrima,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Sporophila torqueola,Sporophila,8
-Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,TecuitataPueblo-088,2027-01-30,11127,C-088,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Sporophila torqueola,Sporophila,8
-Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,CaminoSingayta-110,2027-01-30,11127,C-110,,7,CSing,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Sporophila torqueola,Sporophila,8
-Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,SierraDeSanJuan-111,2027-01-30,11127,C-111,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Sporophila torqueola,Sporophila,8
-Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,SanSebastianOeste-136,2027-01-30,11127,I-136,,7,SSebO,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Sporophila torqueola,Sporophila,8
-Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,RanchoPrimavera-003,2027-01-30,11191,C-003,,7,RPrima,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Saltator grandis,Saltator,7
-Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,TecuitataPueblo-019,2027-01-30,11191,C-019,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Saltator grandis,Saltator,7
-Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,LagunaTepeltitic-034,2027-01-30,11191,C-034,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Cardinals & Tanagers,,Saltator grandis,Saltator,7
-Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,CaminoSingayta-040,2027-01-30,11191,C-040,,7,CSing,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Saltator grandis,Saltator,7
-Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,PVBocaDeTomates-040,2027-01-30,11191,C-040,,7,PV,,Lowlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Saltator grandis,Saltator,7
-Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,SierraDeSanJuan-055,2027-01-30,11191,C-055,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Saltator grandis,Saltator,7
-Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,SanSebastianOeste-099,2027-01-30,11191,C-099,,7,SSebO,,Highlands,,,,,Widespread,Yes,Cardinals & Tanagers,,Saltator grandis,Saltator,7
+Hepatic Tanager,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-009,2027-01-30,10761,C-009,,4,SSebO,,Highlands,,,,,,Yes,Tanagers & Allies,,Piranga flava,Piranga,23
+Hepatic Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-016,2027-01-30,10761,C-016,,4,SSanJ,,Highlands,,,,,,Yes,Tanagers & Allies,,Piranga flava,Piranga,23
+Hepatic Tanager,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-119,2027-01-30,10761,C-119,,4,LTepelt,,Foothills,,,,,,Yes,Tanagers & Allies,,Piranga flava,Piranga,23
+Hepatic Tanager,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-165,2027-01-30,10761,I-165,,4,RPrima,,Foothills,,,,,,Yes,Tanagers & Allies,,Piranga flava,Piranga,23
+Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-023,2027-01-30,10762,C-023,,7,RPrima,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Piranga rubra,Piranga,23
+Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-061,2027-01-30,10762,C-061,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Piranga rubra,Piranga,23
+Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-062,2027-01-30,10762,C-062,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Piranga rubra,Piranga,23
+Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-078,2027-01-30,10762,C-078,,7,SSebO,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Piranga rubra,Piranga,23
+Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-090,2027-01-30,10762,C-090,,7,CSing,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Piranga rubra,Piranga,23
+Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-096,2027-01-30,10762,C-096,,7,PV,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Piranga rubra,Piranga,23
+Summer Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-103,2027-01-30,10762,C-103,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Piranga rubra,Piranga,23
+Western Tanager,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-045,2027-01-30,10764,C-045,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Piranga ludoviciana,Piranga,23
+Western Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-052,2027-01-30,10764,C-052,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Piranga ludoviciana,Piranga,23
+Western Tanager,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-102,2027-01-30,10764,C-102,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Piranga ludoviciana,Piranga,23
+Western Tanager,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-109,2027-01-30,10764,C-109,,7,RPrima,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Piranga ludoviciana,Piranga,23
+Western Tanager,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-176,2027-01-30,10764,C-176,,7,CSing,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Piranga ludoviciana,Piranga,23
+Western Tanager,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-120,2027-01-30,10764,I-120,,7,SSebO,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Piranga ludoviciana,Piranga,23
+Western Tanager,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-129,2027-01-30,10764,I-129,,7,PV,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Piranga ludoviciana,Piranga,23
+Flame-colored Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-048,2027-01-30,10765,C-048,,3,SSanJ,,Highlands,,,,,,Yes,Tanagers & Allies,,Piranga bidentata,Piranga,23
+Flame-colored Tanager,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-049,2027-01-30,10765,C-049,,3,SSebO,,Highlands,,,,,,Yes,Tanagers & Allies,,Piranga bidentata,Piranga,23
+Flame-colored Tanager,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-214,2027-01-30,10765,I-214,,3,Tecuit,,Foothills,,,,,,Yes,Tanagers & Allies,,Piranga bidentata,Piranga,23
+Red-headed Tanager,Yes,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-033,2027-01-30,10767,C-033,,2,SSanJ,,Highlands,,,Highlands only,,,,Tanagers & Allies,,Piranga erythrocephala,Piranga,23
+Red-headed Tanager,Yes,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-042,2027-01-30,10767,C-042,,2,SSebO,,Highlands,,,Highlands only,,,,Tanagers & Allies,,Piranga erythrocephala,Piranga,23
+Red-crowned Ant-Tanager,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-109,2027-01-30,10769,C-109,,2,Tecuit,,Foothills,,,,,,Yes,Tanagers & Allies,,Habia rubica,Habia,2
+Red-crowned Ant-Tanager,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-151,2027-01-30,10769,I-151,,2,SSanJ,,Highlands,,,,,,Yes,Tanagers & Allies,,Habia rubica,Habia,2
+Yellow Grosbeak,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-019,2027-01-30,10785,C-019,,4,RPrima,,Foothills,,,,,,Yes,Tanagers & Allies,,Pheucticus chrysopeplus,Pheucticus,13
+Yellow Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-106,2027-01-30,10785,C-106,,4,SSanJ,,Highlands,,,,,,Yes,Tanagers & Allies,,Pheucticus chrysopeplus,Pheucticus,13
+Yellow Grosbeak,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-123,2027-01-30,10785,C-123,,4,Tecuit,,Foothills,,,,,,Yes,Tanagers & Allies,,Pheucticus chrysopeplus,Pheucticus,13
+Yellow Grosbeak,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-176,2027-01-30,10785,I-176,,4,LTepelt,,Foothills,,,,,,Yes,Tanagers & Allies,,Pheucticus chrysopeplus,Pheucticus,13
+Rose-breasted Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-137,2027-01-30,10789,C-137,,3,SSanJ,,Highlands,,,,,,Yes,Tanagers & Allies,,Pheucticus ludovicianus,Pheucticus,13
+Rose-breasted Grosbeak,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-142,2027-01-30,10789,C-142,,3,Tecuit,,Foothills,,,,,,Yes,Tanagers & Allies,,Pheucticus ludovicianus,Pheucticus,13
+Rose-breasted Grosbeak,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-198,2027-01-30,10789,I-198,,3,CSing,,Lowlands,,,,,,Yes,Tanagers & Allies,,Pheucticus ludovicianus,Pheucticus,13
+Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-025,2027-01-30,10790,C-025,,6,SSebO,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Pheucticus melanocephalus,Pheucticus,13
+Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-053,2027-01-30,10790,C-053,,6,LTepelt,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Pheucticus melanocephalus,Pheucticus,13
+Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-062,2027-01-30,10790,C-062,,6,SSanJ,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Pheucticus melanocephalus,Pheucticus,13
+Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-117,2027-01-30,10790,C-117,,6,RPrima,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Pheucticus melanocephalus,Pheucticus,13
+Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-140,2027-01-30,10790,C-140,,6,Tecuit,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Pheucticus melanocephalus,Pheucticus,13
+Black-headed Grosbeak,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-168,2027-01-30,10790,C-168,,6,CSing,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Pheucticus melanocephalus,Pheucticus,13
+Red-breasted Chat,Yes,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-157,2027-01-30,10791,I-157,,2,RPrima,,Foothills,,,,,Infreq,,Tanagers & Allies,,Granatellus venustus,Granatellus,2
+Red-breasted Chat,Yes,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-199,2027-01-30,10791,I-199,,2,CSing,,Lowlands,,,,,Infreq,,Tanagers & Allies,,Granatellus venustus,Granatellus,2
+Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-100,2027-01-30,10803,C-100,,5,Tecuit,,Foothills,,,,,,,Tanagers & Allies,,Cyanocompsa parellina,Cyanocompsa,5
+Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-101,2027-01-30,10803,C-101,,5,RPrima,,Foothills,,,,,,,Tanagers & Allies,,Cyanocompsa parellina,Cyanocompsa,5
+Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-179,2027-01-30,10803,I-179,,5,SSanJ,,Highlands,,,,,,,Tanagers & Allies,,Cyanocompsa parellina,Cyanocompsa,5
+Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-197,2027-01-30,10803,I-197,,5,CSing,,Lowlands,,,,,,,Tanagers & Allies,,Cyanocompsa parellina,Cyanocompsa,5
+Blue Bunting,Yes,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-203,2027-01-30,10803,I-203,,5,LTepelt,,Foothills,,,,,,,Tanagers & Allies,,Cyanocompsa parellina,Cyanocompsa,5
+Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-047,2027-01-30,10804,C-047,,7,PV,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina caerulea,Passerina,24
+Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-057,2027-01-30,10804,C-057,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina caerulea,Passerina,24
+Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-084,2027-01-30,10804,C-084,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina caerulea,Passerina,24
+Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-120,2027-01-30,10804,C-120,,7,RPrima,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina caerulea,Passerina,24
+Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-130,2027-01-30,10804,C-130,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina caerulea,Passerina,24
+Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-155,2027-01-30,10804,C-155,,7,CSing,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina caerulea,Passerina,24
+Blue Grosbeak,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-130,2027-01-30,10804,I-130,,7,SSebO,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina caerulea,Passerina,24
+Lazuli Bunting,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-192,2027-01-30,10805,I-192,,1,LTepelt,,Foothills,,,,,Infreq,Yes,Tanagers & Allies,,Passerina amoena,Passerina,24
+Indigo Bunting,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-218,2027-01-30,10806,I-218,,2,LTepelt,,Foothills,,,,,Infreq,Yes,Tanagers & Allies,,Passerina cyanea,Passerina,24
+Indigo Bunting,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-230,2027-01-30,10806,I-230,,2,CSing,,Lowlands,,,,,Infreq,Yes,Tanagers & Allies,,Passerina cyanea,Passerina,24
+Orange-breasted Bunting,Yes,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-144,2027-01-30,10808,I-144,,1,RPrima,,Foothills,,,Foothills only,,Infreq,,Tanagers & Allies,,Passerina leclancherii,Passerina,24
+Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-049,2027-01-30,10809,C-049,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina versicolor,Passerina,24
+Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-051,2027-01-30,10809,C-051,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina versicolor,Passerina,24
+Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,SanSebastianOeste-074,2027-01-30,10809,C-074,,7,SSebO,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina versicolor,Passerina,24
+Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-078,2027-01-30,10809,C-078,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina versicolor,Passerina,24
+Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-092,2027-01-30,10809,C-092,,7,RPrima,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina versicolor,Passerina,24
+Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-145,2027-01-30,10809,C-145,,7,CSing,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina versicolor,Passerina,24
+Varied Bunting,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-108,2027-01-30,10809,I-108,,7,PV,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina versicolor,Passerina,24
+Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,PVBocaDeTomates-050,2027-01-30,10810,C-050,,6,PV,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina ciris,Passerina,24
+Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,TecuitataPueblo-053,2027-01-30,10810,C-053,,6,Tecuit,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina ciris,Passerina,24
+Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,LagunaTepeltitic-081,2027-01-30,10810,C-081,,6,LTepelt,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina ciris,Passerina,24
+Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,RanchoPrimavera-096,2027-01-30,10810,C-096,,6,RPrima,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Passerina ciris,Passerina,24
+Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-098,2027-01-30,10810,C-098,,6,CSing,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina ciris,Passerina,24
+Painted Bunting,No,PASSERIFORMES,Cardinals and Allies,SierraDeSanJuan-162,2027-01-30,10810,I-162,,6,SSanJ,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Passerina ciris,Passerina,24
+Dickcissel,No,PASSERIFORMES,Cardinals and Allies,CaminoSingayta-196,2027-01-30,10811,I-196,,1,CSing,,Lowlands,,,,,Infreq,,Tanagers & Allies,,Spiza americana,Spiza,1
+Cinnamon-bellied Flowerpiercer,Yes,PASSERIFORMES,Tanagers and Allies,SanSebastianOeste-050,2027-01-30,11018,C-050,,1,SSebO,,Highlands,,,Highlands only,,,,Tanagers & Allies,,Diglossa baritula,Diglossa,1
+Blue-black Grassquit,No,PASSERIFORMES,Tanagers and Allies,TecuitataPueblo-104,2027-01-30,11098,C-104,,4,Tecuit,,Foothills,,,,,,Yes,Tanagers & Allies,,Volatinia jacarina,Volatinia,4
+Blue-black Grassquit,No,PASSERIFORMES,Tanagers and Allies,CaminoSingayta-136,2027-01-30,11098,C-136,,4,CSing,,Lowlands,,,,,,Yes,Tanagers & Allies,,Volatinia jacarina,Volatinia,4
+Blue-black Grassquit,No,PASSERIFORMES,Tanagers and Allies,LagunaTepeltitic-157,2027-01-30,11098,C-157,,4,LTepelt,,Foothills,,,,,,Yes,Tanagers & Allies,,Volatinia jacarina,Volatinia,4
+Blue-black Grassquit,No,PASSERIFORMES,Tanagers and Allies,PVBocaDeTomates-115,2027-01-30,11098,I-115,,4,PV,,Lowlands,,,,,,Yes,Tanagers & Allies,,Volatinia jacarina,Volatinia,4
+Ruddy-breasted Seedeater,Yes,PASSERIFORMES,Tanagers and Allies,TecuitataPueblo-170,2027-01-30,11106,C-170,,1,Tecuit,,Foothills,,,Foothills only,,,,Tanagers & Allies,,Sporophila minuta,Sporophila,8
+Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,PVBocaDeTomates-029,2027-01-30,11127,C-029,,7,PV,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Sporophila torqueola,Sporophila,8
+Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,LagunaTepeltitic-065,2027-01-30,11127,C-065,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Sporophila torqueola,Sporophila,8
+Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,RanchoPrimavera-085,2027-01-30,11127,C-085,,7,RPrima,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Sporophila torqueola,Sporophila,8
+Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,TecuitataPueblo-088,2027-01-30,11127,C-088,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Sporophila torqueola,Sporophila,8
+Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,CaminoSingayta-110,2027-01-30,11127,C-110,,7,CSing,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Sporophila torqueola,Sporophila,8
+Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,SierraDeSanJuan-111,2027-01-30,11127,C-111,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Sporophila torqueola,Sporophila,8
+Cinnamon-rumped Seedeater,No,PASSERIFORMES,Tanagers and Allies,SanSebastianOeste-136,2027-01-30,11127,I-136,,7,SSebO,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Sporophila torqueola,Sporophila,8
+Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,RanchoPrimavera-003,2027-01-30,11191,C-003,,7,RPrima,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Saltator grandis,Saltator,7
+Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,TecuitataPueblo-019,2027-01-30,11191,C-019,,7,Tecuit,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Saltator grandis,Saltator,7
+Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,LagunaTepeltitic-034,2027-01-30,11191,C-034,,7,LTepelt,,Foothills,,,,,Widespread,Yes,Tanagers & Allies,,Saltator grandis,Saltator,7
+Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,CaminoSingayta-040,2027-01-30,11191,C-040,,7,CSing,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Saltator grandis,Saltator,7
+Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,PVBocaDeTomates-040,2027-01-30,11191,C-040,,7,PV,,Lowlands,,,,,Widespread,Yes,Tanagers & Allies,,Saltator grandis,Saltator,7
+Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,SierraDeSanJuan-055,2027-01-30,11191,C-055,,7,SSanJ,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Saltator grandis,Saltator,7
+Cinnamon-bellied Saltator,No,PASSERIFORMES,Tanagers and Allies,SanSebastianOeste-099,2027-01-30,11191,C-099,,7,SSebO,,Highlands,,,,,Widespread,Yes,Tanagers & Allies,,Saltator grandis,Saltator,7

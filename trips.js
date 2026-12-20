@@ -31,8 +31,11 @@ var TRIPS = {
     birds: 'data/mexico/birds.csv',
     nonbirds: null,
     mapCenter: [21.0, -105.0], mapZoom: 8,
-    groupOrder: [],
-    hidden: true   /* flip to false to show Mexico in the dropdown (?trip=mexico works either way) */
+    groupOrder: [
+      'Groundbirds', 'Waterbirds', 'Swallows & Swifts', 'Hummingbirds', 'Raptors',
+      'Woodpeckers', 'Other Special', 'Tyrant Flycatchers', 'Stately Perchers', 'Loudmouths',
+      'Scratchy Scritchy', 'Little Singers', 'Warblers', 'Sparrows', 'Tanagers & Allies'
+    ]
   }
 };
 
