@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="travelfav_3.png">
+<script src="trips.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Map – Travel Planning</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -263,7 +264,7 @@ function parseNonbirds(txt) {
   var lines = txt.split(/\r?\n/);
   if (lines.length < 2) return [];
   var firstLine = lines[0];
-  NB_TITLE = splitRow(firstLine)[0].trim();
+  NB_TITLE = TRIP.name;   /* matches nonbirds.html's per-trip key */
   var heads = splitRow(firstLine).map(function(h){ return h.trim().toLowerCase(); });
   var col = makeCol(heads);
   var iName = col('name'), iObs = col('observed');
@@ -556,7 +557,7 @@ document.addEventListener('dragend', function() {
 
 /* ── Map init ── */
 function initMap() {
-  map = L.map('map', { zoomControl: true }).setView([-9.5, -74.5], 6);
+  map = L.map('map', { zoomControl: true }).setView(TRIP.mapCenter, TRIP.mapZoom);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -594,14 +595,15 @@ function tick() { if (--pending <= 0) onDataReady(); }
 
 (function() {
   var xhr = new XMLHttpRequest();
-  xhr.open('GET', 'location.csv');
+  xhr.open('GET', TRIP.birds);
   xhr.onload = function(){ if (xhr.status===200) BIRDS = parseBirds(xhr.responseText); tick(); };
   xhr.onerror = function(){ tick(); };
   try { xhr.send(); } catch(e) { tick(); }
 })();
 (function() {
   var xhr = new XMLHttpRequest();
-  xhr.open('GET', 'nonbirds.csv');
+  if (!TRIP.nonbirds) { tick(); return; }
+  xhr.open('GET', TRIP.nonbirds);
   xhr.onload = function(){ if (xhr.status===200) NONBIRDS = parseNonbirds(xhr.responseText); tick(); };
   xhr.onerror = function(){ tick(); };
   try { xhr.send(); } catch(e) { tick(); }

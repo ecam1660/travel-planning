@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Non-Birds</title>
 <link rel="icon" type="image/png" href="travelfav_3.png">
+<script src="trips.js"></script>
 <style>
 :root {
   --ink: #2e2218; --ink-mid: #5a4a38; --ink-light: #9a8870;
@@ -198,7 +199,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 var ALL = [], STATUS = 'all', ACTIVE_SITES = [], ACTIVE_CATS = [], QUERY = '', SORT_BY = 'obs';
 var SITES = [], CATS = [];
 var LOCAL_KEY = 'nonbirds_observed_';
-var TITLE = '';
+var TITLE = TRIP.name;   /* keys saved progress per trip */
 
 var CAT_CLASS = {
   'lizards':              'cat-lizards',
@@ -527,7 +528,8 @@ document.getElementById('search').addEventListener('input', function(){ render()
 /* Auto-load CSV */
 (function(){
   var xhr = new XMLHttpRequest();
-  xhr.open('GET', 'nonbirds.csv');
+  if (!TRIP.nonbirds) return;
+  xhr.open('GET', TRIP.nonbirds);
   xhr.onload = function(){ if(xhr.status===200) loadCSV(xhr.responseText); };
   xhr.onerror = function(){};
   try{xhr.send();}catch(e){}

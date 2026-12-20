@@ -18,25 +18,35 @@ Live pages:
 - `flashcards.html` — bird ID flashcard game using photos in `photos/`
 - `map.html` — interactive Peru-centered Leaflet map plotting sightings/locations from both CSVs
 
+## Trips (multi-destination)
+
+- `trips.js` is loaded first by every page and defines `TRIPS` (per-trip bird CSV, non-bird CSV or null, map center/zoom, flashcard `groupOrder`, `hidden`) and the current `TRIP` / `TRIP_ID`.
+- Trip comes from `?trip=<id>`, else the last trip used in this browser (`travel_current_trip`), else the first listed. `trips.js` appends `?trip=` to links between pages, hides Non-Birds links when the trip has no non-bird CSV, and adds a trip dropdown after the header `h1` (only when 2+ trips are not hidden).
+- Every trip's data lives in `data/<id>/birds.csv` and `data/<id>/nonbirds.csv` (Peru: both; Mexico: birds only). Each trip's bird CSV needs its own first header cell (it keys saved progress; file names don't).
+- `photos/` is shared by all trips.
+- Region/elevation pills and chips (index.html) only appear when the CSV has `Region 1` / `Region 2`, so trips without them simply don't show the High–Low gradient.
+
 ## File map
 
 | File | Purpose |
 |---|---|
-| `index.html` | Bird tile browser. Fetches `location.csv`. |
-| `nonbirds.html` | Non-bird tile browser. Fetches `nonbirds.csv`. |
-| `flashcards.html` | ID quiz game. Fetches `location.csv`, reads `PHOTO_VARIANTS` map for multi-photo species. |
+| `index.html` | Bird tile browser. Fetches `TRIP.birds`. |
+| `nonbirds.html` | Non-bird tile browser. Fetches `TRIP.nonbirds`. |
+| `flashcards.html` | ID quiz game. Fetches `TRIP.birds`, reads `PHOTO_VARIANTS` map for multi-photo species. |
 | `map.html` | Leaflet map. Fetches both CSVs, combines into one `SPECIES` array. |
-| `location.csv` | Bird data (661 lines). |
-| `nonbirds.csv` | Non-bird data (816 lines): `Category, Subcategory, Name, Scientific name, Observed, Site, Obs Count`. |
+| `trips.js` | Trip config loaded first by every page (see Trips). |
+| `data/peru/birds.csv` | Peru bird data. |
+| `data/mexico/birds.csv` | Mexico bird data (7 Nayarit/Jalisco sites, Region 2 = Lowlands/Foothills/Highlands). |
+| `data/peru/nonbirds.csv` | Non-bird data — still the Malaysia & Singapore list (816 lines): `Category, Subcategory, Name, Scientific name, Observed, Site, Obs Count`. |
 | `add_photos.py` | Moves new photos from `photo_inbox/` into `photos/`, auto-numbers duplicates, rewrites `PHOTO_VARIANTS` in `flashcards.html`. Run locally by the user, not by Claude (hardcoded `~/Desktop/github/travel-planning` path). |
-| `push_data_travel.sh` | User-run script: finds the newest `Bird Targets_ 2027 Travel - PE Sites*.csv` in `~/Downloads`, renames to `location.csv`, moves into the repo, `git add/commit/push`. Not run by Claude. |
+| `push_data_travel.sh` | User-run script, in the repo: `./push_data_travel.sh peru` or `mexico` finds the newest `Bird Targets_ 2027 Travel - PE Sites*.csv` / `MX Sites*.csv` in `~/Downloads`, drops rows with no species name, saves it as `data/<trip>/birds.csv`, `git add/commit/push`. Not run by Claude. |
 | `photos/` | ~830 bird photos, named by species slug. |
 | `photo_inbox/` | Drop zone for new photos before running `add_photos.py`. |
 | `travelfav_3.png` | Favicon used by all pages. |
 
 ## Data model notes
 
-- `location.csv` header: `<Trip name>, New, Order, Family, Full Location, Date, ID, Location, Rarity, Fam, Freq, Features, Where, Key, Category 1, Category 2, Category 3, Photo, SGroup, Merlin`
+- `birds.csv` header: `<Trip name>, New, Order, Family, Full Location, Date, ID, Location, Rarity, Fam, Freq, Features, Where, Key, Category 1, Category 2, Category 3, Photo, SGroup, Merlin`
   - `New` = "Yes" means not yet observed (a target); convention is `New == "no" → observed`.
   - The first column is always the species name, whatever its header says; pages read it by position (`iName = 0`), not by header text.
   - `TITLE` throughout = the CSV's first header cell, trimmed — it's also the trip name shown in the page header — this is the key used to build localStorage keys (see below).
@@ -48,7 +58,7 @@ Live pages:
 ## localStorage keys (must match exactly across pages for shared state to work)
 
 - Bird observed overrides: `'travel_observed_' + TITLE.replace(/\s/g,'_')`
-- Nonbird observed overrides: `'nonbirds_observed_' + TITLE` (verbatim, no replace)
+- Nonbird observed overrides: `'nonbirds_observed_' + TRIP.name` (nonbirds.html and map.html). Before trips this key was blank (`nonbirds_observed_`) in nonbirds.html; `trips.js` copies that to `nonbirds_observed_Peru` once.
 - Starred species (flashcards): `'fc_starred_' + TITLE.replace(/\s/g,'_')`
 - Map pins: `'travel_map_pins_' + BIRD_TITLE`
 - Tile-back editable Features/Where (index.html): `'travel_text_' + TITLE.replace(/\s/g,'_')` → `{ speciesName: { features, where } }`
@@ -82,7 +92,7 @@ Get these exactly right when touching any page that reads/writes shared state �
 
 **Adding photos:** drop files in `photo_inbox/` → run `python3 add_photos.py` locally (safe to re-run anytime, even with an empty inbox — it always rescans everything; prints a git add/commit/push reminder at the end) → commit `photos/` + `flashcards.html`.
 
-**Refreshing bird data:** `push_data_travel.sh`, run by the user locally, pulls the newest condensed CSV export from `~/Downloads` into `location.csv` and pushes it.
+**Refreshing bird data:** `push_data_travel.sh`, run by the user locally, pulls the newest export for a trip from `~/Downloads` into `data/<trip>/birds.csv` and pushes it.
 
 **Publishing from a Claude session:** this repo's `origin` remote already has push credentials embedded (a GitHub PAT), so no extra auth setup is needed in principle. In practice, the sandbox shell can read the connected local folder but can't reliably *delete* files in it (git's lock-file create-then-remove pattern fails there) — so the working method is: copy the repo to the sandbox's own local disk (e.g. `/tmp`), commit and push from there, then rely on the host-side Write/Edit tools (not bash) to make sure the actual file content lands in the connected folder. The user's local Desktop copy of `.git` will trail by whatever was pushed until they next `git pull` there themselves — the working files match already, so that pull is always a clean fast-forward.
 
@@ -114,3 +124,4 @@ sessions don't lose them. Newest at top._
 - 2026-11-24: Repurposed for the Peru trip. Name column now read by position instead of the hardcoded "Malaysia & Singapore" header; map recentered on Peru; Singapore-only "Sing only" category color removed; push script now looks for `Bird Targets_ 2027 Travel - PE Sites*.csv`. `nonbirds.csv` and `photos/` still hold Malaysia data until replaced.
 - 2026-07-31: Merged in `PROJECT_NOTES.md` (written from a separate long-running chat) — localStorage key conventions, design-system details, flashcards/map specifics, maintenance scripts, known gotchas, and the verification pattern all folded into the sections above. `PROJECT_NOTES.md` left in place for now; ask before treating it as redundant/removing it.
 - 2026-07-31: Doc created by scanning the repo directly (no prior chat notes were available to pull in yet).
+- 2026-12-20: Multi-trip layout. Added `trips.js` (trip config, `?trip=` + dropdown, per-trip non-bird key). Moved Peru data to `data/peru/`, added `data/mexico/birds.csv` (Mexico hidden from the dropdown until its flashcard groupOrder is set). `add_photos.py` now reads every `data/*/birds.csv`. `push_data_travel.sh` moved into the repo and takes the trip as an argument.

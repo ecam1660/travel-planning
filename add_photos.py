@@ -25,7 +25,7 @@ REPO_DIR = os.path.expanduser("~/Desktop/github/travel-planning")
 PHOTOS_DIR = os.path.join(REPO_DIR, "photos")
 INBOX_DIR = os.path.join(REPO_DIR, "photo_inbox")
 FLASHCARDS = os.path.join(REPO_DIR, "flashcards.html")
-LOCATION_CSV = os.path.join(REPO_DIR, "location.csv")
+BIRD_CSVS = os.path.join(REPO_DIR, "data", "*", "birds.csv")   # every trip; photos/ is shared
 
 IMG_EXTS = (".jpg", ".jpeg", ".png")
 
@@ -52,20 +52,15 @@ def split_row(line):
 
 
 def load_species_names():
-    """Read location.csv and return the list of species display names."""
-    if not os.path.exists(LOCATION_CSV):
-        return []
-    with open(LOCATION_CSV, encoding="utf-8") as f:
-        lines = f.read().splitlines()
-    if len(lines) < 2:
-        return []
-    heads = [h.strip().lower() for h in split_row(lines[0])]
-    name_idx = heads.index("malaysia & singapore") if "malaysia & singapore" in heads else 0
+    """Read every trip's data/<trip>/birds.csv and return all species display names."""
     names = set()
-    for line in lines[1:]:
-        cells = split_row(line)
-        if len(cells) > name_idx and cells[name_idx].strip():
-            names.add(cells[name_idx].strip())
+    for path in glob.glob(BIRD_CSVS):
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+        for line in lines[1:]:   # species name is always the first column
+            cells = split_row(line)
+            if cells and cells[0].strip():
+                names.add(cells[0].strip())
     return sorted(names)
 
 

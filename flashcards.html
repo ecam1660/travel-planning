@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="travelfav_3.png">
+<script src="trips.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ID Flashcards – Travel Planning</title>
 <style>
@@ -489,12 +490,7 @@ var TITLE = '';
 var submitted = false;
 
 /* ── Sub-stack (SGroup) selection ── */
-var GROUP_ORDER = [   /* chip order for this destination (Peru) — update when the SGroup names change */
-  'Groundbirds', 'Waterbirds', 'Pigeons & Doves', 'Swifts & Swallows', 'Hummingbirds',
-  'Raptors', 'Woodpeckers', 'Other Piciformes', 'Parrots',
-  '"Ant" Birds', 'Woodcreepers', 'Flycatchers', 'Large Perchers', 'Little Singers',
-  'Scritchers', 'Tanagers & Allies', 'Odds & Ends'
-];
+var GROUP_ORDER = TRIP.groupOrder || [];   /* chip order per trip — set in trips.js */
 var UNGROUPED = 'Ungrouped';   /* species with no SGroup yet land here, so they're always dealt */
 function groupOf(sp) { return sp.sgroup || UNGROUPED; }
 var selectedGroups = null; /* Set of group names currently selected; null until initialized */
@@ -1264,7 +1260,7 @@ function checkPhotos(species, callback) {
 /* ── Auto-load CSV ── */
 (function() {
   var xhr = new XMLHttpRequest();
-  xhr.open('GET', 'location.csv');
+  xhr.open('GET', TRIP.birds);
   xhr.onload = function() {
     if (xhr.status === 200) {
       var parsed = loadCSV(xhr.responseText);
