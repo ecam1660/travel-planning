@@ -295,9 +295,7 @@ body {
   <a class="nav-btn" href="nonbirds.html">Non-Birds</a>
   <a class="nav-btn" href="flashcards.html">ID Flashcards</a>
   <a class="nav-btn" href="map.html">Map</a>
-  <button class="nav-btn mobile-hide" onclick="document.getElementById('fi').click()">&#8593; Load CSV</button>
   <button class="nav-btn mobile-hide" id="reset-btn" onclick="resetToCSV()" style="display:none">&#8635; Reset to CSV</button>
-  <input type="file" id="fi" accept=".csv" style="display:none">
 </div>
 
 <div class="toolbar">
@@ -421,18 +419,6 @@ function initials(n) {
 
 /* ── localStorage observed overrides ── */
 function storageKey() { return LOCAL_KEY + TITLE.replace(/\s/g,'_'); }
-function camKey() { return 'travel_photo_' + TITLE.replace(/\s/g,'_'); }
-function getCamOverrides() {
-  try { return JSON.parse(localStorage.getItem(camKey()) || '{}'); } catch(e){ return {}; }
-}
-function setCamOverride(name, val) {
-  var o = getCamOverrides(); o[name] = val;
-  try { localStorage.setItem(camKey(), JSON.stringify(o)); } catch(e){}
-}
-function hasPhoto(sp) {
-  var o = getCamOverrides();
-  return o.hasOwnProperty(sp.name) ? o[sp.name] : sp.photo;
-}
 function getOverrides() {
   try { return JSON.parse(localStorage.getItem(storageKey()) || '{}'); } catch(e){ return {}; }
 }
@@ -753,7 +739,7 @@ function buildTile(sp) {
     '<div class="pt-photo" style="background:'+photo+';position:relative;">'
     + '<img src="photos/'+slug+'.jpg" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'" style="display:block">'
     + '<div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:17px;font-weight:500;color:rgba(255,255,255,0.9);letter-spacing:0.04em;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">'+ini+'</div>'
-    + (hasPhoto(sp) ? '<div style="position:absolute;bottom:5px;left:6px;opacity:.65;"><svg width=\"18\" height=\"14\" viewBox=\"0 0 24 19\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1.5\" y=\"5.5\" width=\"21\" height=\"13\" rx=\"2\" stroke=\"white\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"4\" stroke=\"white\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"white\"/><path d=\"M8.5 5.5V4a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 4v1.5\" stroke=\"white\" stroke-width=\"1.8\"/><rect x=\"18.5\" y=\"7.5\" width=\"2.5\" height=\"1.5\" rx=\".5\" fill=\"white\"/></svg></div>' : '')
+    + (sp.photo ? '<div style="position:absolute;bottom:5px;left:6px;opacity:.65;"><svg width=\"18\" height=\"14\" viewBox=\"0 0 24 19\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1.5\" y=\"5.5\" width=\"21\" height=\"13\" rx=\"2\" stroke=\"white\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"4\" stroke=\"white\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"white\"/><path d=\"M8.5 5.5V4a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 4v1.5\" stroke=\"white\" stroke-width=\"1.8\"/><rect x=\"18.5\" y=\"7.5\" width=\"2.5\" height=\"1.5\" rx=\".5\" fill=\"white\"/></svg></div>' : '')
     + '</div>'
     + '<div class="pt-right" style="background:'+bg+'">'
     +   '<div class="pt-hdr">'
@@ -830,20 +816,6 @@ function buildTile(sp) {
       if (spE) openLightbox(spE);
       return;
     }
-    // Lower-left corner (within photo width ~104px, bottom 35%) → toggle camera
-    // (disabled on mobile — too easy to hit by accident)
-    if (x < 104 && y > rect.height * 0.65) {
-      if (isMobile()) return;
-      var sp3 = ALL.filter(function(s){ return s.name === scene.dataset.name; })[0];
-      if (sp3) {
-        setCamOverride(sp3.name, !hasPhoto(sp3));
-        var wasFlipped = scene.classList.contains('flipped');
-        var newTile = buildTile(sp3);
-        if (wasFlipped) newTile.classList.add('flipped');
-        scene.parentNode.replaceChild(newTile, scene);
-      }
-      return;
-    }
     if (x > rect.width * 0.6 && y > rect.height * 0.5) {
       scene.classList.toggle('flipped');
     }
@@ -862,7 +834,7 @@ function render() {
     if (STATUS === 'seen'   && !obs) return false;
     if (STATUS === 'unseen' && obs)  return false;
     if (NEW_FAM && !sp.famNew) return false;
-    if (NO_PHOTO && hasPhoto(sp)) return false;
+    if (NO_PHOTO && sp.photo) return false;
     if (MERLIN_ONLY && !sp.merlin) return false;
     /* Location filter: species must have at least one loc in ACTIVE_LOCS */
     var hasLoc = sp.allLocs.some(function(l){ return EFF.indexOf(l[0]) >= 0; });
@@ -1131,16 +1103,6 @@ function resetToCSV() {
 document.getElementById('search').addEventListener('input', function(){
   QUERY = this.value;
   render();
-});
-
-/* ── File input handler ── */
-document.getElementById('fi').addEventListener('change', function() {
-  var file = this.files[0];
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) { loadCSV(e.target.result); };
-  reader.readAsText(file);
-  this.value = '';
 });
 
 /* ── Auto-load CSV ── */
