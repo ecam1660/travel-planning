@@ -18,7 +18,7 @@ case "$TRIP" in
   *) echo "Usage: $0 peru|mexico"; exit 1 ;;
 esac
 
-SRC=$(ls -t "$HOME/Downloads/"$PATTERN 2>/dev/null | head -1 || true)
+SRC=$(IFS=; ls -t "$HOME/Downloads/"$PATTERN 2>/dev/null | head -1 || true)
 if [ -z "$SRC" ]; then
   echo "No file matching \"$PATTERN\" in ~/Downloads."
   exit 1

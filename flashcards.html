@@ -283,6 +283,9 @@ body {
 .info-icon { flex-shrink: 0; width: 13px; height: 13px; margin-top: 2px; color: var(--ink-light); }
 .info-icon svg { display: block; }
 .info-icon-text { font-size: 11px; line-height: 1.5; color: var(--ink-mid, #4a5548); }
+.info-desc { font-size: 12.5px; line-height: 1.45; color: var(--ink); padding: 10px 14px; border-bottom: .5px solid var(--border); }
+.info-record { margin-left: auto; white-space: nowrap; }
+.info-page { margin-left: auto; align-self: flex-end; font-size: 9.5px; line-height: 1.7; white-space: nowrap; color: var(--ink-light); }
 
 .next-btn {
   width: 100%; font-size: 13px; font-weight: 600; padding: 9px;
@@ -328,6 +331,8 @@ body {
   .mc-option { padding: 7px 16px; font-size: 13px; }
   .mc-wrap { gap: 5px; }
   .info-row, .info-icon-row { padding-top: 6px; padding-bottom: 6px; }
+  .info-desc { font-size: 12px; line-height: 1.4; padding-top: 8px; padding-bottom: 8px; }
+  .result-answer, .info-card { margin-bottom: 8px; }
 }
 
 /* ── MOBILE (iPhone-width screens) ─────────────────────────────────── */
@@ -917,13 +922,24 @@ function submitGuess(mcGuess) {
   var sp = currentCard;
   var html = '';
   // Family row (plain text, same treatment as Features/Where)
-  html += '<div class="info-icon-row"><span class="info-icon-text">Family: ' + abbrevFamily(sp.family) + '</span></div>';
-  // Your record for this species (all modes combined)
-  html += '<div class="info-icon-row"><span class="info-icon-text">Your record: ' + record.c + ' correct · ' + record.w + ' missed</span></div>';
+  var familyTxt = '<span class="info-icon-text">Family: ' + abbrevFamily(sp.family) + '</span>';
+  // Your record for this species (all modes combined); shares the Family row when there's a description, to save height
+  var recordTxt = record.c + ' correct · ' + record.w + ' missed</span>';
+  html += sp.description
+    ? '<div class="info-icon-row">' + familyTxt + '<span class="info-icon-text info-record">' + recordTxt + '</div>'
+    : '<div class="info-icon-row">' + familyTxt + '</div><div class="info-icon-row"><span class="info-icon-text">Your record: ' + recordTxt + '</div>';
   // Category row (pills)
   if (sp.cats && sp.cats.length) {
     html += '<div class="info-row"><span class="info-label">Category</span>'
           + '<span class="info-value">' + sp.cats.map(catPillHTML).join(' ') + '</span></div>';
+  }
+  // Description, then habitat with the guide's page number
+  if (sp.description) {
+    html += '<div class="info-desc">' + sp.description + '</div>';
+  }
+  if (sp.habitat) {
+    html += '<div class="info-icon-row"><span class="info-icon" title="Habitat">' + ICON_PIN + '</span><span class="info-icon-text">' + sp.habitat + '</span>'
+          + (sp.page ? '<span class="info-page" title="Birds of Peru, page ' + sp.page + '">p. ' + sp.page + '</span>' : '') + '</div>';
   }
   // Features row (magnifying glass icon)
   if (sp.features) {
@@ -1191,7 +1207,8 @@ function parseCSV(txt) {
   var iName = 0, iFamily = col('family'),
       iID = col('id'), iFeat = col('features'), iSpots = col('spots'), iLook = col('lookalikes'), iCat = col('categories'),
       iSGroup = col('sgroup'), iWhere = col('where'),
-      iGenus = col('genus'), iGenusCount = col('genus count');
+      iGenus = col('genus'), iGenusCount = col('genus count'),
+      iDesc = col('description'), iHab = col('habitat'), iPage = col('book page');
 
   var map = {};
   for (var i = 1; i < lines.length; i++) {
@@ -1208,6 +1225,7 @@ function parseCSV(txt) {
         lookalikes: (c[iLook] || '').trim(),
         sgroup: (iSGroup >= 0 ? (c[iSGroup] || '').trim() : ''),
         where: (iWhere >= 0 ? (c[iWhere] || '').trim() : ''),
+        description: (c[iDesc] || '').trim(), habitat: (c[iHab] || '').trim(), page: (c[iPage] || '').trim(),
         genus: (iGenus >= 0 ? (c[iGenus] || '').trim() : ''),
         genusCount: (iGenusCount >= 0 ? (parseInt((c[iGenusCount] || '').trim()) || 0) : 0),
         cats: []

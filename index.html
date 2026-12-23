@@ -213,6 +213,16 @@ body {
 .back-info-row:hover .back-info-input { background: rgba(255,255,255,.35); }
 .back-info-input:focus { background: rgba(255,255,255,.6); box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
 .back-edit[readonly] { pointer-events: none; }
+/* Species with a CSV Description: read-only text, habitat line, book page */
+.back-described { padding: 6px 10px 6px 11px; }
+.back-described .back-hdr { margin-bottom: 4px; padding-bottom: 3px; }
+.back-described .back-name { line-height: 16px; }
+.back-described .pt-ob { width: 16px; height: 16px; font-size: 9px; }
+.back-desc { font-size: 9.5px; line-height: 13px; }
+.back-foot { margin-top: auto; display: flex; align-items: center; gap: 4px; font-size: 9px; line-height: 12px; white-space: nowrap; }
+.back-foot svg { flex-shrink: 0; width: 10px; height: 10px; }
+.back-hab { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.back-page { font-size: 8px; opacity: .8; }
 
 .pt-cat-pills { display:flex; flex-wrap:wrap; align-items:center; gap:3px; padding:2px 8px 4px 9px; }
 .pt-cat-pill {
@@ -766,15 +776,22 @@ function buildTile(sp) {
   var whereRow = '<div class="back-info-row"><span class="back-info-icon" style="color:'+dark+'" title="Likely location">'+ICON_PIN+'</span>'
     + '<textarea class="back-edit back-info-input" style="color:'+dark+'" data-name="'+escAttr(sp.name)+'" data-field="where"'+roAttr+' spellcheck="false">'+escHTML(whereVal)+'</textarea></div>';
 
+  var described = !!sp.description;
+  var backBody = described
+    ? '<div class="back-desc" style="color:'+dark+'">'+escHTML(sp.description)+'</div>'
+      + '<div class="back-foot" style="color:'+dark+'">'+ICON_PIN+'<span class="back-hab">'+escHTML(sp.habitat)+'</span>'
+      + (sp.page ? '<span class="back-page" title="Birds of Peru, page '+escAttr(sp.page)+'">p. '+escHTML(sp.page)+'</span>' : '')+'</div>'
+    : '<div class="back-info">'+featuresRow+whereRow+'</div>';
+
   var back = document.createElement('div');
   back.className = 'face face-back';
   back.innerHTML =
-    '<div class="back-full" style="background:'+bg+'">'
+    '<div class="back-full'+(described ? ' back-described' : '')+'" style="background:'+bg+'">'
     +   '<div class="back-hdr" style="border-color:rgba(0,0,0,.1)">'
     +     '<span class="back-name" style="color:'+dark+'">'+abbrevName(sp.name, 32)+'</span>'
     +     '<div class="pt-ob" style="'+obStyle+'" data-name="'+sp.name+'">'+obTxt+'</div>'
     +   '</div>'
-    +   '<div class="back-info">'+featuresRow+whereRow+'</div>'
+    +   backBody
     + '</div>';
 
   var featTextarea = back.querySelector('.back-info-input[data-field="features"]');
@@ -805,6 +822,8 @@ function buildTile(sp) {
     }
     var rect = scene.getBoundingClientRect();
     var x = e.clientX - rect.left, y = e.clientY - rect.top;
+    // On a described back the photo area is covered by text, so only the lower-right flip applies
+    if (x < 104 && described && scene.classList.contains('flipped')) return;
     // Upper photo area (within photo width ~104px, top 65%) → expand image
     if (x < 104 && y <= rect.height * 0.65) {
       var spE = ALL.filter(function(s){ return s.name === scene.dataset.name; })[0];
@@ -932,7 +951,8 @@ function parseCSV(txt) {
   var iName=0, iNew=col('new'), iFamily=col('family'),
       iID=col('id'), iLoc=col('location'), iRar=col('rarity'), iFam=col('fam'),
       iFeat=col('features'), iSpots=col('spots'), iLook=col('lookalikes'), iCat3=col('category 3'), iReg1=col('region 1'), iReg2=col('region 2'), iPhoto=col('photo'),
-      iWhere=col('where'), iMerlin=col('merlin');
+      iWhere=col('where'), iMerlin=col('merlin'),
+      iDesc=col('description'), iHab=col('habitat'), iPage=col('book page');
 
   var map = {};
   SITE_REG = {}; SITE_ELEV = {};
@@ -954,6 +974,7 @@ function parseCSV(txt) {
         photo: iPhoto>=0 && (c[iPhoto]||'').trim().toLowerCase()==='yes',
         lookalikes: (c[iLook]||'').trim(),
         where: (iWhere>=0 ? (c[iWhere]||'').trim() : ''),
+        description: (c[iDesc]||'').trim(), habitat: (c[iHab]||'').trim(), page: (c[iPage]||'').trim(),
         merlin: iMerlin>=0 && (c[iMerlin]||'').trim().toLowerCase()==='yes'
       };
     } else if ((c[iNew]||'').trim().toLowerCase() === 'no') {
